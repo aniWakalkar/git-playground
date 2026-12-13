@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* Every colour of the app. Use them as bg-card, text-muted, stroke-accent, ... */
+@theme {
+  --font-sans: Inter, 'Segoe UI', system-ui, Arial, sans-serif;
+  --font-mono: Consolas, 'SF Mono', Menlo, monospace;
+
+  --color-page: #0b111a;
+  --color-card: #141c28;
+  --color-line: #233041;
+  --color-ink: #e5ecf4;
+  --color-muted: #8d9bb0;
+
+  --color-accent: #60a5fa;
+  --color-accent-soft: #172a45;
+  --color-success: #22c55e;
+  --color-success-soft: #113020;
+  --color-warning: #f59e0b;
+  --color-danger: #f87171;
+  --color-violet: #a78bfa;
+  --color-violet-soft: #271d45;
+  --color-pink: #f472b6;
+  --color-pink-soft: #3d1530;
+
+  --color-terminal: #070b11;
+  --color-terminal-bar: #111a28;
+  --color-terminal-ink: #d6e2f0;
+  --color-grid: #1a2432;
+  --color-edge: #5b6a80;
+  --color-faded: #475569;
+
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  --animate-ring: ring 1.1s ease-in-out infinite;
+
+  @keyframes pop {
+    from {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+  }
+  @keyframes ring {
+    50% {
+      stroke-opacity: 0.25;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-page font-sans text-[14px] leading-normal text-ink;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* One thin scrollbar everywhere. */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--color-faded);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-faded) transparent;
+  }
+}
